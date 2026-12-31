@@ -6,7 +6,6 @@ Install the optional dependency with: pip install -e ".[serial]"
 from __future__ import annotations
 
 import json
-from typing import TextIO
 
 import numpy as np
 
