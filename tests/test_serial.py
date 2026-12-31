@@ -8,7 +8,7 @@ from edgeguard.sources.serial import parse_window_line
 
 def test_parse_serial_window():
     line = json.dumps(
-        {"timestamp_ms": 42, "sample_rate_hz": 1000, "samples": list(np.arange(12))}
+        {"timestamp_ms": 42, "sample_rate_hz": 1000, "samples": np.arange(12).tolist()}
     )
     samples, rate, timestamp = parse_window_line(line)
     assert samples.size == 12
