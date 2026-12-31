@@ -1,9 +1,5 @@
 """Streamlit demonstration dashboard."""
 
-from __future__ import annotations
-
-import time
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -50,8 +46,11 @@ if run:
 
     st.subheader("Latest vibration window")
     st.plotly_chart(
-        px.line(x=[i / source.sample_rate_hz for i in range(len(signal))], y=signal,
-                labels={"x": "Time (s)", "y": "Acceleration (arbitrary units)"}),
+        px.line(
+            x=[i / source.sample_rate_hz for i in range(len(signal))],
+            y=signal,
+            labels={"x": "Time (s)", "y": "Acceleration (arbitrary units)"},
+        ),
         use_container_width=True,
     )
     st.subheader("Feature readings")
@@ -61,7 +60,10 @@ if run:
         st.write(f"- {reason}")
     st.subheader("Recent flagged events")
     history = store.recent()
-    st.dataframe(pd.DataFrame(history), use_container_width=True) if history else st.info("No flagged events in the local event store.")
+    if history:
+        st.dataframe(pd.DataFrame(history), use_container_width=True)
+    else:
+        st.info("No flagged events in the local event store.")
 else:
     st.info("Choose a simulated condition and select **Run analysis** to generate a reproducible demo.")
     st.write("The detector learns its healthy reference from 40 simulated normal windows on startup.")
