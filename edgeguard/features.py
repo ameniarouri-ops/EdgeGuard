@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import numpy as np
 from scipy.stats import kurtosis
 
@@ -40,7 +42,7 @@ def extract_features(samples: np.ndarray, sample_rate_hz: float) -> dict[str, fl
         "kurtosis": kurt,
         "dominant_frequency_hz": dominant,
     }
-    for index, (low, high) in enumerate(zip(band_edges[:-1], band_edges[1:]), start=1):
+    for index, (low, high) in enumerate(pairwise(band_edges), start=1):
         mask = (frequencies >= low) & (frequencies < high)
         features[f"band_{index}_energy"] = float(np.sum(power[mask]) / total) if total else 0.0
     return features
