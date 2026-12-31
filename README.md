@@ -1,5 +1,7 @@
 # EdgeGuard
 
+[![tests](https://github.com/ameniarouri-ops/EdgeGuard/actions/workflows/tests.yml/badge.svg)](https://github.com/ameniarouri-ops/EdgeGuard/actions/workflows/tests.yml)
+
 **Vibration-based machine condition monitoring with explainable anomaly detection.**
 
 EdgeGuard is a Python-first condition-monitoring prototype designed to show how vibration signals can be collected, transformed into useful features, and screened for unusual machine behaviour. It includes a deterministic signal simulator, an interpretable baseline detector, event history, a dashboard, and an optional serial input path for an ESP32 node.
@@ -19,7 +21,7 @@ EdgeGuard demonstrates the end-to-end workflow:
 5. Explain the result with the features that contributed most.
 6. Keep a local history of detected events.
 
-## Planned capabilities
+## Implemented prototype capabilities
 
 - Reproducible synthetic vibration scenarios (normal operation and injected disturbances).
 - Signal features such as RMS, peak-to-peak, crest factor, kurtosis, dominant frequency, and spectral-band energy.
