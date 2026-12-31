@@ -22,7 +22,7 @@ class RobustBaselineDetector:
     def fitted(self) -> bool:
         return self._medians is not None
 
-    def fit(self, rows: list[dict[str, float]]) -> "RobustBaselineDetector":
+    def fit(self, rows: list[dict[str, float]]) -> RobustBaselineDetector:
         if len(rows) < 5:
             raise ValueError("At least five baseline windows are required.")
         medians: dict[str, float] = {}
